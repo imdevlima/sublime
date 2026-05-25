@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sublime | Estética Avançada & Saúde Integrativa</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/sublime.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind com a nova paleta inspirada na Logo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        verde: {
+                            400: '#68c242',
+                            500: '#5ab034', // Verde da folha
+                            600: '#488c2a',
+                        },
+                        laranja: {
+                            400: '#f79f4c',
+                            500: '#f58a27', // Laranja do corpo/curva
+                            600: '#d9761e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-stone-50 text-stone-800 font-sans selection:bg-verde-500 selection:text-white">
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header id="main-header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent pt-8 pb-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <!-- Esquerda: Menu Hambúrguer -->
+            <div class="flex-1 flex justify-start">
+                <button 
+                    id="menu-btn"
+                    class="p-2 -ml-2 text-stone-800 hover:text-verde-600 transition-colors focus:outline-none z-50 relative"
+                    aria-label="Abrir menu"
+                >
+                    <i data-lucide="menu" class="w-7 h-7" stroke-width="1.5"></i>
+                </button>
+            </div>
+
+            <!-- Centro: Logo e Texto animado -->
+            <div class="flex flex-col items-center justify-center transition-all duration-300 z-50 relative">
+                <img src="img/ChatGPT_Image_May_24_2026_10_19_49_PM.png" alt="Logo Sublime" id="header-logo-img" class="h-16 sm:h-20 object-contain transition-all duration-300" onerror="this.src='https://placehold.co/150x150/5ab034/ffffff?text=Sublime'" />
+                
+                <div id="header-logo-text" class="text-center transition-all duration-300 overflow-hidden opacity-100 max-h-20 mt-2 origin-top transform scale-100">
+                    <h1 class="text-xl sm:text-2xl font-light tracking-widest uppercase text-stone-900 leading-none">
+                        Sublime
+                    </h1>
+                    <p class="text-[0.55rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-stone-500 mt-1.5 hidden sm:block">
+                        Estética Avançada & Saúde Integrativa
+                    </p>
+                </div>
+            </div>
+
+            <!-- Direita: Botão Agende Agora -->
+            <div class="flex-1 flex justify-end">
+                <a 
+                    href="#agendamento"
+                    class="hidden sm:inline-flex items-center justify-center px-6 py-2 border border-laranja-500 text-laranja-500 text-sm tracking-wider uppercase hover:bg-laranja-500 hover:text-white transition-all duration-300 rounded-sm relative z-50"
+                >
+                    Agende Agora
+                </a>
+                
+                <!-- Ícone Agendar Mobile -->
+                <a href="#agendamento" class="sm:hidden p-2 -mr-2 text-laranja-500 relative z-50">
+                    <i data-lucide="phone" class="w-6 h-6" stroke-width="1.5"></i>
+                </a>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- OVERLAY DO MENU HAMBÚRGUER -->
+    <div 
+        id="menu-overlay"
+        class="fixed inset-0 z-[60] bg-stone-900/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 invisible"
+    ></div>
+
+    <div 
+        id="menu-sidebar"
+        class="fixed top-0 left-0 h-full w-full sm:w-96 bg-white z-[70] shadow-2xl transform transition-transform duration-500 ease-in-out flex flex-col -translate-x-full border-r border-stone-100"
+    >
+        <div class="flex justify-between items-center p-6 border-b border-stone-100">
+            <h2 class="text-2xl font-light tracking-widest uppercase text-stone-800">Menu</h2>
+            <button id="close-btn" class="p-2 text-stone-400 hover:text-laranja-500 transition-colors">
+                <i data-lucide="x" class="w-7 h-7" stroke-width="1.5"></i>
+            </button>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-8 px-8">
+            <ul class="space-y-6">
+                <li>
+                    <a href="#historia" class="menu-link text-2xl font-light text-stone-600 hover:text-verde-600 hover:translate-x-2 transition-all duration-300 flex items-center group">
+                        <span class="w-0 h-[1px] bg-verde-500 mr-0 transition-all duration-300 group-hover:w-4 group-hover:mr-4 inline-block"></span>
+                        Nossa História
+                    </a>
+                </li>
+                <li>
+                    <a href="#equipe" class="menu-link text-2xl font-light text-stone-600 hover:text-verde-600 hover:translate-x-2 transition-all duration-300 flex items-center group">
+                        <span class="w-0 h-[1px] bg-verde-500 mr-0 transition-all duration-300 group-hover:w-4 group-hover:mr-4 inline-block"></span>
+                        Nossa Equipe
+                    </a>
+                </li>
+                <li>
+                    <a href="#resultados" class="menu-link text-2xl font-light text-stone-600 hover:text-verde-600 hover:translate-x-2 transition-all duration-300 flex items-center group">
+                        <span class="w-0 h-[1px] bg-verde-500 mr-0 transition-all duration-300 group-hover:w-4 group-hover:mr-4 inline-block"></span>
+                        Resultados
+                    </a>
+                </li>
+                <li>
+                    <a href="#espaco" class="menu-link text-2xl font-light text-stone-600 hover:text-verde-600 hover:translate-x-2 transition-all duration-300 flex items-center group">
+                        <span class="w-0 h-[1px] bg-verde-500 mr-0 transition-all duration-300 group-hover:w-4 group-hover:mr-4 inline-block"></span>
+                        Nosso Espaço
+                    </a>
+                </li>
+                <li>
+                    <a href="#contato" class="menu-link text-2xl font-light text-stone-600 hover:text-verde-600 hover:translate-x-2 transition-all duration-300 flex items-center group">
+                        <span class="w-0 h-[1px] bg-verde-500 mr-0 transition-all duration-300 group-hover:w-4 group-hover:mr-4 inline-block"></span>
+                        Fale Conosco
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="p-8 bg-stone-50 border-t border-stone-100">
+            <p class="text-sm text-stone-500 mb-4 tracking-wider uppercase">Fale com especialistas</p>
+            <a 
+                href="#agendamento" 
+                class="menu-link w-full inline-flex items-center justify-center px-6 py-4 bg-laranja-500 text-white text-sm tracking-wider uppercase hover:bg-laranja-600 transition-all duration-300 rounded-sm"
+            >
+                Agende sua avaliação
+            </a>
+        </div>
+    </div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden bg-stone-50">
+            <div class="absolute inset-0 z-0">
+                <img 
+                    src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+                    alt="Ambiente Spa Sublime" 
+                    class="w-full h-full object-cover object-center"
+                />
+                <!-- Gradiente claro para leitura perfeita -->
+                <div class="absolute inset-0 bg-white/85 backdrop-blur-[2px]"></div>
+            </div>
+            
+            <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
+                <h2 class="text-4xl md:text-5xl lg:text-7xl font-light text-stone-900 leading-tight mb-8">
+                    Desperte a sua <br/> <span class="italic font-serif text-verde-600">melhor versão</span>
+                </h2>
+                <p class="text-lg md:text-xl text-stone-600 font-light mb-10 max-w-2xl mx-auto">
+                    Cuidado integral que harmoniza beleza, saúde e bem-estar através da estética avançada e abordagens integrativas.
+                </p>
+                <a 
+                    href="#agendamento"
+                    class="inline-flex items-center justify-center px-8 py-4 bg-laranja-500 text-white text-sm tracking-widest uppercase hover:bg-laranja-600 transition-all duration-300 shadow-lg shadow-laranja-500/30 rounded-sm"
+                >
+                    Agende Agora
+                    <i data-lucide="arrow-right" class="ml-3 w-[18px] h-[18px]"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- NOSSA HISTÓRIA -->
+        <section id="historia" class="py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="flex flex-col md:flex-row gap-16 items-center">
+                    <div class="w-full md:w-1/2 space-y-6">
+                        <h3 class="text-laranja-500 tracking-widest uppercase text-xs font-semibold">Nossa História</h3>
+                        <h2 class="text-3xl md:text-4xl font-light leading-snug text-stone-900">
+                            Nascemos do desejo de oferecer um cuidado que vai <span class="italic font-serif text-verde-600">além da superfície</span>.
+                        </h2>
+                        <p class="text-stone-600 leading-relaxed font-light">
+                            A Sublime foi fundada com o propósito de revolucionar o conceito de beleza. Acreditamos que a verdadeira estética é o reflexo de um organismo em equilíbrio. Por isso, unimos a mais alta tecnologia em tratamentos estéticos avançados com os princípios da saúde integrativa.
+                        </p>
+                        <p class="text-stone-600 leading-relaxed font-light">
+                            Nosso método não trata apenas sintomas ou queixas isoladas, mas olha para você como um ser único, harmonizando corpo, mente e autoestima para resultados duradouros e naturais.
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/2 relative">
+                        <div class="aspect-[4/5] overflow-hidden rounded-tl-full rounded-tr-full bg-stone-100">
+                            <img 
+                                src="img/Captura de tela 2026-05-24 222802.png" 
+                                alt="Profissional aplicando tratamento" 
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-verde-100 rounded-full -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOSSA EQUIPE -->
+        <section id="equipe" class="py-24 bg-stone-50 border-y border-stone-100">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="text-center mb-16 space-y-4">
+                    <h3 class="text-verde-600 tracking-widest uppercase text-xs font-semibold">Nossa Equipe</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-stone-900">Especialistas em Você</h2>
+                    <p class="text-stone-500 max-w-2xl mx-auto font-light">
+                        Profissionais altamente qualificados, em constante atualização, prontos para elaborar o protocolo ideal para a sua necessidade.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div class="group text-center">
+                        <div class="relative overflow-hidden mb-6 aspect-square bg-white mx-auto max-w-[280px] rounded-sm shadow-sm border border-stone-100">
+                            <img src="img/elene-ferraz.png" alt="Elene Ferraz" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/300x300/f58a27/ffffff?text=Elene+Ferraz'" />
+                        </div>
+                        <h4 class="text-xl font-medium text-stone-900"> Elene Ferraz</h4>
+                        <p class="text-laranja-500 text-sm tracking-wider uppercase my-2">Esteticista</p>
+                        <p class="text-stone-500 font-light text-sm">Esteticista formada desde 2015. Enxerga a estética como propósito, não apenas profissão. Ao longo dos anos, entendeu que cada cliente carrega uma história única por isso, seu atendimento é personalizado, seguro e focado no cuidado real.</p>
+                    </div>
+
+                    <div class="group text-center">
+                        <div class="relative overflow-hidden mb-6 aspect-square bg-white mx-auto max-w-[280px] rounded-sm shadow-sm border border-stone-100">
+                            <img src="img/joelma-andrade.png" alt="Joelma Andrade" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/300x300/f58a27/ffffff?text=Joelma+Andrade'" />
+                        </div>
+                        <h4 class="text-xl font-medium text-stone-900">Joelma Andrade</h4>
+                        <p class="text-laranja-500 text-sm tracking-wider uppercase my-2">Enfermeira Especialista em Estética</p>
+                        <p class="text-stone-500 font-light text-sm">Enfermeira Especialista em Estética. Encontrou na estética sua verdadeira paixão e se especializou na área. Atua com foco em realçar a beleza com segurança, ética e naturalidade.</p>
+                    </div>
+
+                    <div class="group text-center">
+                        <div class="relative overflow-hidden mb-6 aspect-square bg-white mx-auto max-w-[280px] rounded-sm shadow-sm border border-stone-100">
+                            <img src="img/marcio-trombeta.png" alt="Marcio Trombeta" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/300x300/f58a27/ffffff?text=Marcio+Trombeta'" />
+                        </div>
+                        <h4 class="text-xl font-medium text-stone-900">Márcio Trombeta</h4>
+                        <p class="text-laranja-500 text-sm tracking-wider uppercase my-2">Massoterapeuta</p>
+                        <p class="text-stone-500 font-light text-sm">Dedica-se às terapias corporais com foco em equilíbrio e bem-estar, acreditando que o cuidado vai além do relaxamento, é a reconexão entre corpo e mente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTADOS -->
+        <section id="resultados" class="py-24 bg-verde-50/50">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div class="space-y-4 max-w-2xl">
+                        <h3 class="text-laranja-500 tracking-widest uppercase text-xs font-semibold">Resultados</h3>
+                        <h2 class="text-3xl md:text-4xl font-light text-stone-900">Resultados de Casos de Botox</h2>
+                        <p class="text-stone-600 font-light">
+                            Acreditamos na beleza real e no equilíbrio. Veja abaixo as transformações de pacientes que realizaram aplicação de Toxina Botulínica (Botox). Clique para ampliar e ver em detalhes.
+                        </p>
+                    </div>
+                    <a href="#agendamento" class="flex items-center text-sm tracking-widest uppercase hover:text-verde-600 transition-colors text-stone-800">
+                        Quero agendar meu tratamento <i data-lucide="chevron-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- VITRINE DE ANTES E DEPOIS DO BOTOX -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20 bg-white p-6 md:p-10 rounded-2xl shadow-sm border border-stone-100">
+                    
+                    <!-- LADO ESQUERDO: IMAGEM ATIVA DO CASO DE BOTOX (Lg: 7 colunas) -->
+                    <div class="lg:col-span-7 flex flex-col items-center">
+                        <div 
+                            id="botox-active-container" 
+                            class="relative w-full max-w-lg aspect-[3/4] rounded-xl overflow-hidden shadow-md select-none border border-stone-100 bg-stone-50 cursor-zoom-in transition-all duration-300 transform hover:scale-[1.01]"
+                            onclick="openBotoxLightbox()"
+                        >
+                            <!-- Imagem principal do Caso -->
+                            <img 
+                                id="botox-active-img" 
+                                src="img/WhatsApp Image 2026-05-05 at 22.09.06 (2).jpeg" 
+                                alt="Antes e Depois de Botox" 
+                                class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+                            />
+                            <!-- Badge de Instrução de Zoom -->
+                            <div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 pointer-events-none">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                Clique para ampliar
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LADO DIREITO: TEXTO E SELETOR DOS 5 CASOS (Lg: 5 colunas) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between h-full space-y-8">
+                        <div>
+                            <span id="botox-active-badge" class="inline-block px-3 py-1 bg-verde-50 text-verde-600 text-xs font-semibold tracking-wider uppercase rounded-full mb-3">
+                                Região Frontal (Testa)
+                            </span>
+                            <h3 id="botox-active-title" class="text-2xl font-light text-stone-900 mb-4 transition-all duration-300">
+                                Caso 1: Rugas na Testa (Feminino)
+                            </h3>
+                            <p id="botox-active-desc" class="text-stone-600 font-light leading-relaxed text-sm transition-all duration-300">
+                                Suavização completa das linhas horizontais estáticas e dinâmicas da testa. O tratamento relaxa a musculatura frontal de forma precisa, devolvendo um aspecto descansado, leve e rejuvenescido à face.
+                            </p>
+
+                            <!-- Ficha Técnica -->
+                            <div class="mt-6 pt-6 border-t border-stone-100 space-y-2 text-xs text-stone-500 font-light">
+                                <p class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-laranja-500"></span>
+                                    <strong>Responsável Técnico:</strong> Dra. Joelma Andrade
+                                </p>
+                                <p class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-laranja-500"></span>
+                                    <strong>Objetivo:</strong> Rejuvenescimento natural, leveza facial e atenuação de rugas
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Miniaturas de seleção rápida -->
+                        <div>
+                            <h4 class="text-xs uppercase tracking-wider text-stone-400 font-semibold mb-3">Selecione o Caso de Botox:</h4>
+                            <div class="grid grid-cols-5 gap-2">
+                                <!-- Botão Caso 1 -->
+                                <button onclick="changeBotoxCase(0)" class="botox-thumb-btn border-2 border-laranja-500 rounded-lg overflow-hidden aspect-[3/4] relative transition-all duration-300 transform scale-105 focus:outline-none" aria-label="Ver Caso 1">
+                                    <img src="img/WhatsApp Image 2026-05-05 at 22.09.06 (2).jpeg" alt="Testa Feminino" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/15 hover:bg-transparent transition-colors"></div>
+                                </button>
+                                <!-- Botão Caso 2 -->
+                                <button onclick="changeBotoxCase(1)" class="botox-thumb-btn border-2 border-transparent rounded-lg overflow-hidden aspect-[3/4] relative transition-all duration-300 focus:outline-none" aria-label="Ver Caso 2">
+                                    <img src="img/WhatsApp Image 2026-05-05 at 22.09.06 (1).jpeg" alt="Olhos Feminino" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/15 hover:bg-transparent transition-colors"></div>
+                                </button>
+                                <!-- Botão Caso 3 -->
+                                <button onclick="changeBotoxCase(2)" class="botox-thumb-btn border-2 border-transparent rounded-lg overflow-hidden aspect-[3/4] relative transition-all duration-300 focus:outline-none" aria-label="Ver Caso 3">
+                                    <img src="img/WhatsApp Image 2026-05-05 at 22.09.06.jpeg" alt="Testa Masculino" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/15 hover:bg-transparent transition-colors"></div>
+                                </button>
+                                <!-- Botão Caso 4 -->
+                                <button onclick="changeBotoxCase(3)" class="botox-thumb-btn border-2 border-transparent rounded-lg overflow-hidden aspect-[3/4] relative transition-all duration-300 focus:outline-none" aria-label="Ver Caso 4">
+                                    <img src="img/WhatsApp Image 2026-05-05 at 22.09.07 (1).jpeg" alt="Olhos Masculino" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/15 hover:bg-transparent transition-colors"></div>
+                                </button>
+                                <!-- Botão Caso 5 -->
+                                <button onclick="changeBotoxCase(4)" class="botox-thumb-btn border-2 border-transparent rounded-lg overflow-hidden aspect-[3/4] relative transition-all duration-300 focus:outline-none" aria-label="Ver Caso 5">
+                                    <img src="img/WhatsApp Image 2026-05-05 at 22.09.07.jpeg" alt="Terço Inferior" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/15 hover:bg-transparent transition-colors"></div>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TESTEMUNHOS REAIS -->
+                <div class="text-center mb-12">
+                    <h3 class="text-stone-500 font-light text-lg uppercase tracking-wider">O que dizem nossos pacientes</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Depoimentos -->
+                    <div class="bg-white p-8 rounded-sm shadow-sm border border-stone-100">
+                        <div class="flex text-laranja-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-stone-600 font-light italic mb-6">Excelente profissional com resultados incríveis! Recomendo demais!!</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden">
+                                <img src="https://i.pravatar.cc/150?img=10" alt="Paciente Daniella" />
+                            </div>
+                            <div>
+                                <p class="font-medium text-stone-900">Daniella</p>
+                                <p class="text-xs text-verde-600 uppercase tracking-wider">Protocolo Facial</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-sm shadow-sm border border-stone-100">
+                        <div class="flex text-laranja-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-stone-600 font-light italic mb-6">Excelente profissional, super dedicada e responsável! Fiz drenagem pós parto que ajudou muito na minha recuperação.</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden">
+                                <img src="https://i.pravatar.cc/150?img=20" alt="Paciente Edilaine" />
+                            </div>
+                            <div>
+                                <p class="font-medium text-stone-900">Edilaine</p>
+                                <p class="text-xs text-verde-600 uppercase tracking-wider">Protocolo Corporal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-sm shadow-sm border border-stone-100">
+                        <div class="flex text-laranja-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-stone-600 font-light italic mb-6">Atendimento maravilhoso! Gostei muito do seu trabalho. Super indico😉</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-stone-200 rounded-full overflow-hidden">
+                                <img src="https://i.pravatar.cc/150?img=30" alt="Paciente Valéria" />
+                            </div>
+                            <div>
+                                <p class="font-medium text-stone-900">Valéria</p>
+                                <p class="text-xs text-verde-600 uppercase tracking-wider">Massoterapia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-stone-400 text-xs mt-12 uppercase tracking-widest max-w-2xl mx-auto leading-relaxed">
+                    * Imagens reais de procedimentos estéticos com autorização de imagem concedida pelas respectivas pacientes e em conformidade ética com as normas biomédicas e de enfermagem estética. Os resultados dependem das condições biológicas de cada organismo.
+                </p>
+            </div>
+        </section>
+
+        <!-- NOSSO ESPAÇO -->
+        <section id="espaco" class="py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="text-center space-y-4 mb-16">
+                    <h3 class="text-verde-600 tracking-widest uppercase text-xs font-semibold">Nosso Espaço</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-stone-900">Um refúgio para os sentidos</h2>
+                    <p class="text-stone-500 max-w-2xl mx-auto font-light">
+                        Cada detalhe da Sublime foi pensado para proporcionar relaxamento, acolhimento e a melhor experiência estética. Navegue pelas fotos do nosso consultório ou clique nelas para ampliar.
+                    </p>
+                </div>
+
+                <!-- CARROSSEL CONTAINER -->
+                <div class="max-w-4xl mx-auto">
+                    <!-- Frame Principal do Carrossel -->
+                    <div class="relative overflow-hidden rounded-xl shadow-xl bg-stone-100 aspect-[16/10] sm:aspect-[16/9] group">
+                        
+                        <!-- Track que move as imagens -->
+                        <div id="carousel-track" class="flex h-full transition-transform duration-500 ease-out cursor-zoom-in">
+                            
+                            <!-- Foto 1 (Recepção) -->
+                            <!-- DICA: Altere o atributo 'src' abaixo para o link da primeira imagem real do consultório -->
+                            <div class="min-w-full h-full relative carousel-slide">
+                                <img 
+                                    src="img/recepcao.jpeg" 
+                                    alt="Recepção e Sala de Espera da Sublime" 
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                                    <span class="text-xs uppercase tracking-widest text-laranja-400 font-medium">Ambiente Sublime</span>
+                                    <h4 class="text-lg font-light">Recepção Acolhedora</h4>
+                                </div>
+                            </div>
+
+                            <!-- Foto 2 (Consultório/Sala de Atendimento) -->
+                            <!-- DICA: Altere o 'src' abaixo para o link da segunda imagem -->
+                            <div class="min-w-full h-full relative carousel-slide">
+                                <img 
+                                    src="img/consultorio2.jpeg" 
+                                    alt="Sala de Atendimento Estético" 
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                                    <span class="text-xs uppercase tracking-widest text-laranja-400 font-medium">Tecnologia & Conforto</span>
+                                    <h4 class="text-lg font-light">Sala de Consulta Avançada</h4>
+                                </div>
+                            </div>
+
+                            <!-- Foto 3 (Detalhes / Maca de Tratamentos) -->
+                            <!-- DICA: Altere o 'src' abaixo para o link da terceira imagem -->
+                            <div class="min-w-full h-full relative carousel-slide">
+                                <img 
+                                    src="img/consultorio1.jpeg" 
+                                    alt="Equipamentos e Maca de Atendimento" 
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                                    <span class="text-xs uppercase tracking-widest text-laranja-400 font-medium">Biossegurança e Cuidado</span>
+                                    <h4 class="text-lg font-light">Espaço de Tratamentos Faciais e Corporais</h4>
+                                </div>
+                            </div>
+
+                            <!-- Foto 4 (Espaço de Relaxamento / Massoterapia) -->
+                            <!-- DICA: Altere o 'src' abaixo para o link da quarta imagem -->
+                            <div class="min-w-full h-full relative carousel-slide">
+                                <img 
+                                    src="img/consultorio3.jpeg" 
+                                    alt="Ambiente Relaxante de Massoterapia" 
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-6 text-white">
+                                    <span class="text-xs uppercase tracking-widest text-laranja-400 font-medium">Equilíbrio Integral</span>
+                                    <h4 class="text-lg font-light">Sala de Terapias Corporais</h4>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Botão Anterior -->
+                        <button id="carousel-prev" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 bg-white/90 hover:bg-white text-stone-800 rounded-full shadow-md transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 z-10 hover:scale-105" aria-label="Foto anterior">
+                            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                        </button>
+                        
+                        <!-- Botão Próximo -->
+                        <button id="carousel-next" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 bg-white/90 hover:bg-white text-stone-800 rounded-full shadow-md transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 z-10 hover:scale-105" aria-label="Próxima foto">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </button>
+
+                        <!-- Indicador de Ampliação no Canto -->
+                        <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                            Clique para expandir
+                        </div>
+                    </div>
+
+                    <!-- PONTOS INDICADORES (DOTS) -->
+                    <div class="flex justify-center gap-2.5 mt-5" id="carousel-dots">
+                        <button class="w-2.5 h-2.5 rounded-full transition-all duration-300" aria-label="Ir para foto 1"></button>
+                        <button class="w-2.5 h-2.5 rounded-full transition-all duration-300" aria-label="Ir para foto 2"></button>
+                        <button class="w-2.5 h-2.5 rounded-full transition-all duration-300" aria-label="Ir para foto 3"></button>
+                        <button class="w-2.5 h-2.5 rounded-full transition-all duration-300" aria-label="Ir para foto 4"></button>
+                    </div>
+
+                    <!-- CONTROLE DE MINIATURAS (THUMBNAILS) -->
+                    <div class="grid grid-cols-4 gap-3 mt-6">
+                        <!-- Miniatura 1 -->
+                        <button class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all duration-300 hover:brightness-110">
+                            <img src="img/recepcao.jpeg" alt="Miniatura Recepção" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/10 hover:bg-transparent transition-all"></div>
+                        </button>
+                        <!-- Miniatura 2 -->
+                        <button class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all duration-300 hover:brightness-110">
+                            <img src="img/consultorio2.jpeg" alt="Miniatura Atendimento" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/10 hover:bg-transparent transition-all"></div>
+                        </button>
+                        <!-- Miniatura 3 -->
+                        <button class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all duration-300 hover:brightness-110">
+                            <img src="img/consultorio1.jpeg" alt="Miniatura Procedimento" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/10 hover:bg-transparent transition-all"></div>
+                        </button>
+                        <!-- Miniatura 4 -->
+                        <button class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 transition-all duration-300 hover:brightness-110">
+                            <img src="img/consultorio3.jpeg" alt="Miniatura Sala Massoterapia" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/10 hover:bg-transparent transition-all"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUALIZADOR DE TELA CHEIA (LIGHTBOX MODAL) -->
+        <div id="lightbox" class="fixed inset-0 z-[100] bg-stone-950/95 flex flex-col justify-center items-center opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-sm">
+            <!-- Botão Fechar -->
+            <button id="lightbox-close" class="absolute top-6 right-6 text-white/70 hover:text-white p-2 hover:bg-white/10 rounded-full transition-all focus:outline-none" aria-label="Fechar visualização">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            
+            <!-- Janela de Imagem -->
+            <div class="relative max-w-5xl w-full px-4 flex justify-center items-center">
+                <!-- Seta Esquerda Lightbox -->
+                <button id="lightbox-prev" class="absolute left-6 text-white/70 hover:text-white p-3 hover:bg-white/10 rounded-full transition-all hidden md:block focus:outline-none" aria-label="Imagem anterior">
+                    <i data-lucide="chevron-left" class="w-10 h-10"></i>
+                </button>
+                
+                <img id="lightbox-img" src="" alt="Ampliada" class="max-h-[80vh] max-w-full rounded-md object-contain shadow-2xl transition-all duration-300 transform scale-95" />
+                
+                <!-- Seta Direita Lightbox -->
+                <button id="lightbox-next" class="absolute right-6 text-white/70 hover:text-white p-3 hover:bg-white/10 rounded-full transition-all hidden md:block focus:outline-none" aria-label="Próxima imagem">
+                    <i data-lucide="chevron-right" class="w-10 h-10"></i>
+                </button>
+            </div>
+            
+            <!-- Título / Contador da Foto -->
+            <div class="text-white/80 text-sm mt-4 tracking-widest uppercase font-light text-center px-6" id="lightbox-caption">
+                Foto 1 de 4
+            </div>
+        </div>
+
+        <!-- AGENDAMENTO -->
+        <section id="agendamento" class="py-24 bg-stone-100 border-t border-stone-200">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12 space-y-4">
+                    <h3 class="text-laranja-500 tracking-widest uppercase text-xs font-semibold">Agendamento</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-stone-900">Agende sua avaliação</h2>
+                    <p class="text-stone-600 font-light">
+                        Dê o primeiro passo para a sua melhor versão. Preencha os dados abaixo e entraremos em contato.
+                    </p>
+                </div>
+                
+                <form id="form-agendamento" class="bg-white p-8 md:p-12 shadow-lg border border-stone-100 rounded-sm">
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone-500 mb-2">Nome Completo</label>
+                                <input type="text" id="form-nome" required class="w-full border-b border-stone-300 bg-transparent py-2 focus:outline-none focus:border-verde-500 transition-colors text-stone-800 placeholder-stone-400" placeholder="Como gosta de ser chamado" />
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-stone-500 mb-2">WhatsApp</label>
+                                <input type="tel" id="form-whatsapp" required class="w-full border-b border-stone-300 bg-transparent py-2 focus:outline-none focus:border-verde-500 transition-colors text-stone-800 placeholder-stone-400" placeholder="(00) 00000-0000" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-stone-500 mb-2">Interesse Principal</label>
+                            <select id="form-interesse" class="w-full border-b border-stone-300 bg-transparent py-2 focus:outline-none focus:border-verde-500 transition-colors text-stone-700">
+                                <option>Estética Facial (Botox, Preenchimento, etc)</option>
+                                <option>Estética Corporal (Gordura localizada, Flacidez)</option>
+                                <option>Saúde Integrativa (Nutrição, Emagrecimento)</option>
+                                <option>Ainda não sei, quero uma avaliação</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-stone-500 mb-2">Mensagem (Opcional)</label>
+                            <textarea id="form-mensagem" rows="3" class="w-full border-b border-stone-300 bg-transparent py-2 focus:outline-none focus:border-verde-500 transition-colors resize-none text-stone-800 placeholder-stone-400" placeholder="Conte-nos um pouco sobre o que você busca..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-laranja-500 text-white uppercase tracking-widest text-sm hover:bg-laranja-600 transition-colors duration-300 mt-4 rounded-sm font-medium">
+                            Enviar para o WhatsApp
+                        </button>
+                        <p class="text-xs text-stone-400 text-center font-light">
+                            Você será redirecionado para o nosso WhatsApp com a sua mensagem pronta.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- FALE CONOSCO -->
+        <section id="contato" class="py-24 bg-white border-t border-stone-100">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="text-center mb-16 space-y-4">
+                    <h3 class="text-verde-600 tracking-widest uppercase text-xs font-semibold">Contato</h3>
+                    <h2 class="text-3xl md:text-4xl font-light text-stone-900">Fale Conosco</h2>
+                    <p class="text-stone-500 max-w-2xl mx-auto font-light">
+                        Estamos prontos para ouvir você e tirar todas as suas dúvidas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="w-16 h-16 bg-laranja-50 rounded-full flex items-center justify-center text-laranja-500">
+                            <i data-lucide="map-pin" class="w-7 h-7" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-stone-900 mb-2">Endereço</p>
+                            <p class="font-light text-stone-500 text-sm">R. Rozo Lagoa, 68 - 02471-210<br/>Imirim, São Paulo - SP</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="w-16 h-16 bg-laranja-50 rounded-full flex items-center justify-center text-laranja-500">
+                            <i data-lucide="phone" class="w-7 h-7" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-stone-900 mb-2">WhatsApp / Telefone</p>
+                            <p class="font-light text-stone-500 text-sm">(11) 94579-0266</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="w-16 h-16 bg-laranja-50 rounded-full flex items-center justify-center text-laranja-500">
+                            <i data-lucide="mail" class="w-7 h-7" stroke-width="1.5"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-stone-900 mb-2">E-mail</p>
+                            <p class="font-light text-stone-500 text-sm">sublimeesteticazn@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAPA -->
+                <div class="mt-16 w-full h-[400px] bg-stone-200 rounded-sm overflow-hidden shadow-md border border-stone-100 relative z-10">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=R.+Rozo+Lagoa,+68+-+Imirim,+S%C3%A3o+Paulo+-+SP,+02471-210&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 py-12 border-t border-stone-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                <img src="img/sublime.png" alt="Sublime" class="h-10 mb-3 opacity-80 hover:opacity-100 transition-opacity object-contain" onerror="this.src='https://placehold.co/150x50/5ab034/ffffff?text=Sublime'" />
+                <p class="text-xs tracking-widest uppercase">Estética Avançada & Saúde Integrativa</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <!-- Instagram Link com SVG Inline nativo (Correção definitiva de carregamento) -->
+                <a href="https://www.instagram.com/sublimeesteticasp?igsh=MTYzNHo2cmczc3RkaQ==" target="_blank" class="hover:text-laranja-500 transition-colors" aria-label="Instagram">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/5511945790266?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação%20na%20Sublime." target="_blank" class="hover:text-laranja-500 transition-colors" aria-label="WhatsApp">
+                    <svg fill="currentColor" viewBox="0 0 448 512" class="w-6 h-6">
+                        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-12 pt-8 border-t border-stone-800 text-center md:text-left text-xs font-light flex flex-col md:flex-row justify-between">
+            <p>&copy; <span id="year"></span> Clínica Sublime. Todos os direitos reservados.</p>
+            <div class="flex gap-4 mt-4 md:mt-0 justify-center">
+                <a href="#" class="hover:text-stone-300 transition-colors">Política de Privacidade</a>
+                <a href="#" class="hover:text-stone-300 transition-colors">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Inicializar os ícones do Lucide
+        lucide.createIcons();
+
+        // Atualizar ano do rodapé
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Lógica do Header e da Animação da Logo e Texto
+        const header = document.getElementById('main-header');
+        const logoText = document.getElementById('header-logo-text');
+        const logoImg = document.getElementById('header-logo-img');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Header com fundo branco
+                header.classList.remove('bg-transparent', 'pt-8', 'pb-4');
+                header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-stone-200', 'py-3');
+                
+                // Ocultar texto
+                logoText.classList.remove('max-h-20', 'opacity-100', 'mt-2', 'scale-100');
+                logoText.classList.add('max-h-0', 'opacity-0', 'mt-0', 'scale-95');
+
+                // Diminuir levemente a logo na rolagem
+                logoImg.classList.remove('h-16', 'sm:h-20');
+                logoImg.classList.add('h-12', 'sm:h-14');
+            } else {
+                // Header transparente no topo
+                header.classList.add('bg-transparent', 'pt-8', 'pb-4');
+                header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-stone-200', 'py-3');
+                
+                // Mostrar texto
+                logoText.classList.remove('max-h-0', 'opacity-0', 'mt-0', 'scale-95');
+                logoText.classList.add('max-h-20', 'opacity-100', 'mt-2', 'scale-100');
+
+                // Restaurar tamanho da logo
+                logoImg.classList.remove('h-12', 'sm:h-14');
+                logoImg.classList.add('h-16', 'sm:h-20');
+            }
+        });
+
+        // Lógica do Menu de Hambúrguer
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const menuSidebar = document.getElementById('menu-sidebar');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            menuOverlay.classList.toggle('opacity-0');
+            menuOverlay.classList.toggle('invisible');
+            menuOverlay.classList.toggle('opacity-100');
+            menuOverlay.classList.toggle('visible');
+
+            menuSidebar.classList.toggle('-translate-x-full');
+            menuSidebar.classList.toggle('translate-x-0');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // --- SISTEMA DE CASOS CLÍNICOS BOTOX ---
+        const botoxCasesData = [
+            {
+                title: "Caso 1: Rugas na Testa (Feminino)",
+                badge: "Região Frontal (Testa)",
+                desc: "Suavização completa das linhas horizontais estáticas e dinâmicas da testa. O tratamento relaxa a musculatura frontal de forma precisa, devolvendo um aspecto descansado, leve e rejuvenescido à face.",
+                img: "img/WhatsApp Image 2026-05-05 at 22.09.06 (2).jpeg"
+            },
+            {
+                title: "Caso 2: Linhas ao Redor dos Olhos",
+                badge: "Área Periocular (Pés de Galinha)",
+                desc: "Tratamento de precisão focado nas linhas dinâmicas que surgem ao sorrir. O resultado apresenta uma abertura elegante do olhar, eliminando o aspecto cansado e preservando a naturalidade do sorriso.",
+                img: "img/WhatsApp Image 2026-05-05 at 22.09.06 (1).jpeg"
+            },
+            {
+                title: "Caso 3: Rugas na Testa Masculina",
+                badge: "Região Frontal Masculina",
+                desc: "Abordagem customizada para a musculatura masculina, suavizando os vincos profundos da testa. Mantém o desenho e a força natural das sobrancelhas sem causar aspecto artificial.",
+                img: "img/WhatsApp Image 2026-05-05 at 22.09.06.jpeg"
+            },
+            {
+                title: "Caso 4: Área Periocular Masculina",
+                badge: "Pés de Galinha (Masculino)",
+                desc: "Suavização das rugas de expressão ao redor dos olhos em pele masculina. Proporciona um rejuvenescimento natural do olhar, mantendo os traços característicos do paciente.",
+                img: "img/WhatsApp Image 2026-05-05 at 22.09.07 (1).jpeg"
+            },
+            {
+                title: "Caso 5: Terço Inferior e Mento",
+                badge: "Região Perioral / Mento (Boca e Queixo)",
+                desc: "Modulação muscular na região do queixo e ao redor da boca, atenuando a textura rugosa ('aspecto de casca de laranja') e promovendo contornos mais suaves e rejuvenescidos.",
+                img: "img/WhatsApp Image 2026-05-05 at 22.09.07.jpeg"
+            }
+        ];
+
+        let activeBotoxIndex = 0;
+        const botoxImg = document.getElementById('botox-active-img');
+        const botoxBadge = document.getElementById('botox-active-badge');
+        const botoxTitle = document.getElementById('botox-active-title');
+        const botoxDesc = document.getElementById('botox-active-desc');
+        const botoxThumbs = document.querySelectorAll('.botox-thumb-btn');
+
+        function changeBotoxCase(index) {
+            activeBotoxIndex = index;
+            const data = botoxCasesData[index];
+
+            // Animação suave de transição (fade-out rápido)
+            botoxImg.style.opacity = 0;
+            botoxTitle.style.opacity = 0;
+            botoxBadge.style.opacity = 0;
+            botoxDesc.style.opacity = 0;
+
+            setTimeout(() => {
+                // Atualiza os dados
+                botoxImg.src = data.img;
+                botoxBadge.textContent = data.badge;
+                botoxTitle.textContent = data.title;
+                botoxDesc.textContent = data.desc;
+
+                // Transição suave de volta (fade-in)
+                botoxImg.style.opacity = 1;
+                botoxTitle.style.opacity = 1;
+                botoxBadge.style.opacity = 1;
+                botoxDesc.style.opacity = 1;
+
+                // Atualiza o destaque visual da miniatura ativa
+                botoxThumbs.forEach((thumb, idx) => {
+                    if (idx === index) {
+                        thumb.classList.remove('border-transparent');
+                        thumb.classList.add('border-laranja-500', 'scale-105');
+                    } else {
+                        thumb.classList.remove('border-laranja-500', 'scale-105');
+                        thumb.classList.add('border-transparent');
+                    }
+                });
+            }, 150);
+        }
+
+        // --- PROGRAMAÇÃO DO CARROSSEL "NOSSO ESPAÇO" ---
+        const track = document.getElementById('carousel-track');
+        const slides = Array.from(track.getElementsByClassName('carousel-slide'));
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const dotsContainer = document.getElementById('carousel-dots');
+        const dots = Array.from(dotsContainer.getElementsByTagName('button'));
+        const thumbs = Array.from(document.getElementsByClassName('carousel-thumb'));
+        
+        let currentSlideIndex = 0;
+
+        function updateCarousel() {
+            // Desloca o track lateralmente baseado no slide ativo
+            track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            
+            // Atualizar status dos botões indicadores (dots)
+            dots.forEach((dot, index) => {
+                if (index === currentSlideIndex) {
+                    dot.classList.remove('bg-stone-300', 'w-2.5');
+                    dot.classList.add('bg-laranja-500', 'w-6');
+                } else {
+                    dot.classList.remove('bg-laranja-500', 'w-6');
+                    dot.classList.add('bg-stone-300', 'w-2.5');
+                }
+            });
+
+            // Atualizar status das miniaturas (thumbnails)
+            thumbs.forEach((thumb, index) => {
+                if (index === currentSlideIndex) {
+                    thumb.classList.remove('border-transparent');
+                    thumb.classList.add('border-laranja-500', 'scale-[1.03]', 'shadow-md');
+                } else {
+                    thumb.classList.remove('border-laranja-500', 'scale-[1.03]', 'shadow-md');
+                    thumb.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Ir para o slide seguinte
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            updateCarousel();
+        }
+
+        // Ir para o slide anterior
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+        }
+
+        // Listeners das setas
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Impede de abrir o lightbox ao clicar nas setas
+            nextSlide();
+        });
+        
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            prevSlide();
+        });
+
+        // Listeners dos pontos (Dots)
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlideIndex = index;
+                updateCarousel();
+            });
+        });
+
+        // Listeners das Miniaturas (Thumbs)
+        thumbs.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => {
+                currentSlideIndex = index;
+                updateCarousel();
+            });
+        });
+
+        // SUPORTE PARA GESTOS DE TOQUE (TOUCH / SWIPE) EM DISPOSITIVOS MÓVEIS
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        track.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeDistance = touchEndX - touchStartX;
+            if (swipeDistance < -50) {
+                nextSlide();
+            }
+            else if (swipeDistance > 50) {
+                prevSlide();
+            }
+        }
+
+        // --- PROGRAMAÇÃO UNIFICADA DO LIGHTBOX (ZOOM DAS IMAGENS) ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        // Estado para saber qual conteúdo está aberto no Lightbox ('space' ou 'botox')
+        let activeLightboxSource = 'space';
+
+        // Abre fotos do espaço no Lightbox
+        track.addEventListener('click', () => {
+            activeLightboxSource = 'space';
+            openLightbox(currentSlideIndex);
+        });
+
+        // Abre fotos de Botox no Lightbox
+        function openBotoxLightbox() {
+            activeLightboxSource = 'botox';
+            openLightbox(activeBotoxIndex);
+        }
+
+        function openLightbox(index) {
+            let src = '';
+            let caption = '';
+
+            if (activeLightboxSource === 'space') {
+                const activeSlideImg = slides[index].querySelector('img');
+                const activeSlideTitle = slides[index].querySelector('h4').textContent;
+                src = activeSlideImg.src;
+                caption = `${activeSlideTitle} (Foto ${index + 1} de ${slides.length})`;
+            } else {
+                const data = botoxCasesData[index];
+                src = data.img;
+                caption = `${data.title} (Caso ${index + 1} de ${botoxCasesData.length})`;
+            }
+            
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption;
+            
+            lightbox.classList.remove('pointer-events-none', 'opacity-0');
+            lightbox.classList.add('opacity-100');
+            lightboxImg.classList.remove('scale-95');
+            lightboxImg.classList.add('scale-100');
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0', 'pointer-events-none');
+            lightbox.classList.remove('opacity-100');
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            document.body.style.overflow = '';
+        }
+
+        function handleLightboxNext() {
+            if (activeLightboxSource === 'space') {
+                nextSlide();
+                openLightbox(currentSlideIndex);
+            } else {
+                const nextIndex = (activeBotoxIndex + 1) % botoxCasesData.length;
+                changeBotoxCase(nextIndex);
+                // Pequeno delay para sincronizar com a transição suave de fade do caso de botox
+                setTimeout(() => openLightbox(activeBotoxIndex), 50);
+            }
+        }
+
+        function handleLightboxPrev() {
+            if (activeLightboxSource === 'space') {
+                prevSlide();
+                openLightbox(currentSlideIndex);
+            } else {
+                const prevIndex = (activeBotoxIndex - 1 + botoxCasesData.length) % botoxCasesData.length;
+                changeBotoxCase(prevIndex);
+                setTimeout(() => openLightbox(activeBotoxIndex), 50);
+            }
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.closest('#lightbox-close')) {
+                closeLightbox();
+            }
+        });
+
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleLightboxPrev();
+        });
+
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleLightboxNext();
+        });
+
+        // Controles de teclado
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('pointer-events-none')) {
+                if (e.key === 'ArrowRight') {
+                    handleLightboxNext();
+                } else if (e.key === 'ArrowLeft') {
+                    handleLightboxPrev();
+                } else if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            } else {
+                const espacoSection = document.getElementById('espaco');
+                const rect = espacoSection.getBoundingClientRect();
+                const isVisible = (rect.top >= 0 && rect.bottom <= window.innerHeight);
+                if (isVisible) {
+                    if (e.key === 'ArrowRight') nextSlide();
+                    if (e.key === 'ArrowLeft') prevSlide();
+                }
+            }
+        });
+
+        // Inicializar estados padrões
+        updateCarousel();
+
+        // Integração do Formulário com o WhatsApp
+        const formAgendamento = document.getElementById('form-agendamento');
+        if(formAgendamento) {
+            formAgendamento.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nome = document.getElementById('form-nome').value;
+                const interesse = document.getElementById('form-interesse').value;
+                const mensagem = document.getElementById('form-mensagem').value;
+                
+                const numeroWhatsApp = "5511945790266";
+                
+                let textoParaEnviar = `Olá! Gostaria de agendar uma avaliação na Sublime. Meu nome é *${nome}*.\n\n`;
+                textoParaEnviar += `*Meu interesse:* ${interesse}\n`;
+                
+                if(mensagem.trim() !== '') {
+                    textoParaEnviar += `\n*Mensagem:* ${mensagem}`;
+                }
+                
+                const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(textoParaEnviar)}`;
+                window.open(url, '_blank');
+            });
+        }
+    </script>
+</body>
+</html>
